@@ -36,9 +36,9 @@ def get_config() -> KamaConfig:
 
     # .env 必须在读取 KAMA_CONFIG 之前加载，以便 .env 中的 KAMA_CONFIG 能影响 TOML 路径
     load_dotenv(".env", override=False)
-
+# 获取配置文件路径，如果配置文件不存在，使用默认配置文件路径
     config_path = Path(os.environ.get("KAMA_CONFIG", _DEFAULT_CONFIG_PATH)).expanduser()
-
+# 如果配置文件存在，读取配置文件
     if config_path.exists():
         try:
             with open(config_path, "rb") as f:
